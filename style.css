@@ -1,0 +1,103 @@
+:root {
+    --panel-w: 260px;
+    --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="dark"] { --bg: #0b0f19; --text: #f3f4f6; --accent: #6366f1; --card: rgba(255,255,255,0.05); }
+:root[data-theme="pink"] { --bg: #fff0f6; --text: #a61e4d; --accent: #f06595; --card: rgba(255,255,255,0.6); }
+:root[data-theme="cyber"] { --bg: #000; --text: #0ff; --accent: #f0f; --card: rgba(0,255,255,0.1); }
+:root[data-theme="light"] { --bg: #ffffff; --text: #111827; --accent: #2563eb; --card: rgba(0,0,0,0.03); }
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: var(--transition);
+    overflow-x: hidden;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 10%;
+}
+
+
+.theme-panel {
+    position: fixed;
+    right: calc(var(--panel-w) * -1); 
+    top: 0;
+    width: var(--panel-w);
+    height: 100vh;
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid rgba(255,255,255,0.1);
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.theme-panel.open {
+    right: 0;
+}
+
+
+.panel-toggle {
+    position: absolute;
+    left: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px 0 0 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+}
+
+
+.panel-content {
+    padding: 30px;
+}
+
+.theme-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.theme-option {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text);
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.theme-option:hover {
+    background: var(--accent);
+    color: white;
+}
+
+
+.swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; }
+.swatch.dark { background: #1e293b; }
+.swatch.pink { background: #f06595; }
+.swatch.cyber { background: #0ff; }
+.swatch.light { background: #e5e7eb; }
